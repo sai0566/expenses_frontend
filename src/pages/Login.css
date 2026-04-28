@@ -1,0 +1,174 @@
+:root {
+  /* Expense Tracker Palette - Matching Register Page */
+  --primary-indigo: #4338ca;
+  --sky-blue: #0ea5e9;
+  --teal-highlight: #14b8a6;
+  --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+  --glass-white: rgba(255, 255, 255, 0.95);
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* FIXED CONTAINER: No scrolling on the background */
+.login-container {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-gradient);
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* LOGIN CARD: Vertically centered and responsive */
+.login-card {
+  width: 90%;
+  max-width: 420px; /* Slimmer than register for a focused look */
+  max-height: 90vh;
+  background: var(--glass-white);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow-y: auto;
+}
+
+/* Header */
+.login-header {
+  padding: 40px 40px 10px;
+  text-align: center;
+}
+
+.login-header h2 {
+  color: var(--primary-indigo);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Form Layout */
+.login-form {
+  padding: 20px 40px 30px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  background: #f8fafc;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--sky-blue);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+}
+
+/* Button with Teal Hover */
+.login-button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-indigo);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.login-button:hover:not(:disabled) {
+  background: var(--teal-highlight);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(20, 184, 166, 0.3);
+}
+
+.login-button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Footer & Links */
+.login-footer {
+  padding: 20px 40px 40px;
+  text-align: center;
+  background: rgba(248, 250, 252, 0.5);
+  border-top: 1px solid var(--border-color);
+}
+
+.login-footer p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--sky-blue);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  padding-left: 4px;
+  transition: color 0.2s;
+}
+
+.link-button:hover {
+  color: var(--primary-indigo);
+  text-decoration: underline;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+
+@media (max-width: 480px) {
+  .login-card {
+    width: 95%;
+  }
+  
+  .login-header, .login-form, .login-footer {
+    padding: 30px 25px;
+  }
+  
+  .login-header h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* For landscape/short screens */
+@media (max-height: 450px) {
+  .login-card {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
